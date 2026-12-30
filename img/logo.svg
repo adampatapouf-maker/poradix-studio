@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1052 144" role="img" aria-label="Poradix Studio">
+  <title>Poradix Studio</title>
+  <g transform="scale(4.5)">
+    <rect width="32" height="32" rx="7" fill="#0b0b0c"/>
+    <path fill="#f7f7f4" d="M19 3v12h-4a6 6 0 0 1 0-12z"/>
+    <path fill="#ff4a1c" d="M13 17v12h4a6 6 0 0 0 0-12z"/>
+  </g>
+  <!-- Poradix: cap height 100, x-height 70, stroke 15 -->
+  <g transform="translate(180 22)" fill="none" stroke="#0b0b0c" stroke-width="15">
+    <path d="M7.5 100V7.5H35a24.5 24.5 0 0 1 0 49H7.5"/>
+    <circle cx="107" cy="65" r="28"/>
+    <path d="M160 30v70V66a28 28 0 0 1 28-28.5h5"/>
+    <circle cx="235" cy="65" r="28"/><path d="M263 30v70"/>
+    <circle cx="322" cy="65" r="28"/><path d="M350 0v100"/>
+    <path d="M380 30v70M380 1v17"/>
+    <path fill="#0b0b0c" stroke="none" d="M396 30h18.5l41.5 70h-18.5zM437.5 30H456l-41.5 70H396z"/>
+  </g>
+  <!-- Studio: same skeleton, stroke 10 -->
+  <g transform="translate(680 22)" fill="none" stroke="#0b0b0c" stroke-width="10">
+    <path d="M53 23A23 21 0 0 0 30 5C16 5 7 14 7 26 7 52 54 44 54 73 54 87 44 95 30 95A25 22 0 0 1 5 74"/>
+    <path d="M83 10v70a15 15 0 0 0 15 15h6M69 35h34"/>
+    <path d="M124 30v38a26 27 0 0 0 52 0V30M176 30v70"/>
+    <circle cx="228" cy="65" r="30"/><path d="M258 0v100"/>
+    <path d="M284 30v70M284 2v12"/>
+    <circle cx="337" cy="65" r="30"/>
+  </g>
+</svg>

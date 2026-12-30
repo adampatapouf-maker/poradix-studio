@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Poradix Studio">
+  <title>Poradix Studio</title>
+  <rect width="32" height="32" rx="7" fill="#0b0b0c"/>
+  <g>
+    <path fill="#f7f7f4" d="M19 3v12h-4a6 6 0 0 1 0-12z"/>
+    <path fill="#ff4a1c" d="M13 17v12h4a6 6 0 0 0 0-12z"/>
+  </g>
+</svg>
