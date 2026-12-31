@@ -1,0 +1,80 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volno — rezervace pro malá studia (ukázka)</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(../../fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(../../fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{--ink:#14110f;--mut:#6f6a64;--bg:#f6f3ee;--card:#fff;--line:#e6e0d6;--a:#2f5bff;--a2:#ff7a45;--g:#16a36a}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}.w{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.04em;line-height:1.02}h1{font-size:clamp(2.6rem,6.2vw,5rem)}h2{font-size:clamp(1.9rem,3.6vw,3rem)}h3{font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}.mut{color:var(--mut)}
+nav{display:flex;align-items:center;gap:30px;height:72px}.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.03em;font-size:1.2rem}
+.brand i{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 210deg,var(--a),#8aa2ff,var(--a2),var(--a));display:block}
+nav .l{margin-left:auto;display:flex;gap:28px;align-items:center;font-size:.93rem;color:var(--mut)}nav .l .b{color:#fff}
+.b{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:13px 22px;font-weight:550;font-size:.95rem;transition:transform .2s,box-shadow .2s}
+.b:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(20,17,15,.5)}.b.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #cfc8bc}
+.hero{position:relative;padding:56px 0 0;overflow:hidden}.hero .w{position:relative;z-index:1}
+.blob{position:absolute;filter:blur(70px);opacity:.55;border-radius:50%;pointer-events:none}
+.b1{width:520px;height:520px;background:#bcd0ff;right:-80px;top:-120px}.b2{width:420px;height:420px;background:#ffd2bd;right:260px;top:220px}
+.hg{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;position:relative}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:.84rem;margin-bottom:24px}
+.pill b{background:#e7f6ee;color:var(--g);border-radius:999px;padding:2px 9px;font-weight:600;font-size:.76rem}
+.hero p.lead{font-size:1.2rem;color:var(--mut);max-width:46ch;margin:22px 0 30px}.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.note{font-size:.84rem;color:var(--mut);margin-top:16px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 40px 80px -40px rgba(40,30,20,.35),0 2px 0 #fff inset;padding:18px;transform:rotate(1.2deg)}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-weight:600;letter-spacing:-.02em}.bar span{font-size:.8rem;color:var(--mut);font-weight:500}
+.cal{display:grid;grid-template-columns:44px repeat(5,1fr);gap:6px;font-size:.72rem}
+.cal .h{color:var(--mut);text-align:center;padding:4px 0;font-weight:550}.cal .t{color:#a8a199;text-align:right;padding-right:6px;line-height:44px}
+.cal .c{height:44px;border-radius:9px;background:#f4f0e9}
+.ev{border-radius:9px;padding:6px 8px;font-weight:600;line-height:1.2;color:#fff;height:44px;overflow:hidden}.ev small{display:block;font-weight:450;opacity:.85}
+.e1{background:var(--a)}.e2{background:var(--a2)}.e3{background:var(--g)}.e4{background:#14110f}.tall{grid-row:span 2;height:94px}
+.toast{position:absolute;left:-30px;bottom:-26px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -20px rgba(40,30,20,.4);font-size:.88rem;transform:rotate(-2deg)}
+.toast i{width:34px;height:34px;border-radius:50%;background:#e7f6ee;display:grid;place-items:center;color:var(--g);font-style:normal;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:72px;border-top:1px solid var(--line)}
+.stats div{padding:26px 0}.stats div+div{padding-left:28px;border-left:1px solid var(--line)}.stats b{display:block;font-size:2.4rem;letter-spacing:-.05em;font-weight:650;line-height:1}
+section{padding:96px 0}.eye{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a);font-weight:600;margin-bottom:16px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:44px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:10px;min-height:230px;position:relative;overflow:hidden}
+.k p{color:var(--mut);font-size:.96rem}.k1{grid-column:span 4;background:var(--ink);color:#fff;border:0}.k1 p{color:#b9b3ab}.k2{grid-column:span 2}.k3,.k4,.k5{grid-column:span 2}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.chips span{border:1px solid #3a3531;border-radius:999px;padding:7px 14px;font-size:.84rem}.chips span.on{background:#fff;color:var(--ink);border-color:#fff}
+.ring{width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--a) 0 82%,#ebe6dd 0);display:grid;place-items:center;margin-top:auto}.ring b{background:#fff;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:1.15rem;letter-spacing:-.03em}
+.msg{margin-top:auto;background:#f4f0e9;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.88rem;max-width:230px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}.p{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;display:grid;gap:14px}
+.p.f{background:linear-gradient(140deg,#2f5bff,#6f8cff);color:#fff;border:0}.p.f .mut{color:#dfe6ff}.p b.n{font-size:3rem;letter-spacing:-.05em;font-weight:650;line-height:1}
+.p .b{justify-self:start}.p ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:.95rem}.p li:before{content:"✓";margin-right:10px;font-weight:700}
+.end{background:var(--ink);color:#fff;border-radius:28px;padding:64px 48px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}.end .b{background:#fff;color:var(--ink)}
+footer{padding:36px 0 48px;font-size:.84rem;color:var(--mut);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.hg,.price{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.k1,.k2,.k3,.k4,.k5{grid-column:auto}nav .l a:not(.b){display:none}.app{transform:none}.toast{left:10px}.stats{grid-template-columns:1fr}.stats div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}section{padding:64px 0}.end{padding:40px 28px}}
+</style></head><body>
+<div class="hero"><span class="blob b1"></span><span class="blob b2"></span><div class="w">
+<nav><a class="brand" href="#"><i></i>Volno</a><div class="l"><a href="#funkce">Funkce</a><a href="#cenik">Ceník</a><a class="b" href="#cenik">Vyzkoušet zdarma</a></div></nav>
+<div class="hg" style="margin-top:56px"><div>
+<span class="pill"><b>Novinka</b>Připomínky přes SMS</span>
+<h1>Plný kalendář bez telefonování.</h1>
+<p class="lead">Klienti si termín zarezervují sami, kdykoli. Vy otevřete kalendář a víte, kdo přijde. Pro kadeřnictví, fyzio a malá studia.</p>
+<div class="cta"><a class="b" href="#cenik">Vyzkoušet 30 dní zdarma →</a><a class="b o" href="#funkce">Jak to funguje</a></div>
+<p class="note">Bez platební karty. Nastavení zabere deset minut.</p></div>
+<div style="position:relative"><div class="app"><div class="bar">Tento týden <span>12 rezervací · 2 volná místa</span></div>
+<div class="cal"><div></div><div class="h">Po</div><div class="h">Út</div><div class="h">St</div><div class="h">Čt</div><div class="h">Pá</div>
+<div class="t">9:00</div><div class="ev e1">Jana K.<small>Střih</small></div><div class="c"></div><div class="ev e3">Petr N.<small>Fyzio</small></div><div class="c"></div><div class="ev e2">Eva M.<small>Barva</small></div>
+<div class="t">10:00</div><div class="c"></div><div class="ev e4">Tomáš B.<small>Konzultace</small></div><div class="ev e3">Petr N.<small>Fyzio</small></div><div class="ev e1">Lucie S.<small>Střih</small></div><div class="c"></div>
+<div class="t">11:00</div><div class="ev e2">Marie D.<small>Barva</small></div><div class="c"></div><div class="c"></div><div class="ev e3">Ondřej V.<small>Masáž</small></div><div class="ev e1">Klára P.<small>Střih</small></div>
+<div class="t">12:00</div><div class="ev e2">Marie D.<small>Barva</small></div><div class="ev e1">Adam R.<small>Střih</small></div><div class="ev e4">Iva H.<small>Konzultace</small></div><div class="c"></div><div class="c"></div>
+<div class="t">13:00</div><div class="c"></div><div class="ev e3">Hana T.<small>Masáž</small></div><div class="c"></div><div class="ev e2">Nela F.<small>Barva</small></div><div class="ev e4">Jiří L.<small>Konzultace</small></div>
+</div></div><div class="toast"><i>✓</i><div><b>Nová rezervace</b><br><span class="mut">Čtvrtek 10:00 · potvrzeno</span></div></div></div></div>
+<div class="stats"><div><b>10 min</b><span class="mut">od registrace po první rezervaci</span></div><div><b>24/7</b><span class="mut">rezervace i mimo otevírací dobu</span></div><div><b>0 Kč</b><span class="mut">za prvních 30 dní</span></div></div>
+</div></div>
+<section id="funkce"><div class="w"><p class="eye">Funkce</p><h2>Vše, co malé studio potřebuje.<br><span class="mut">Nic navíc.</span></h2>
+<div class="bento">
+<div class="k k1"><h3>Rezervační stránka s vaším jménem</h3><p>Odkaz dáte na web, Instagram i do podpisu e-mailu. Klient si vybere službu a čas.</p><div class="chips"><span>Střih · 45 min</span><span class="on">Barva · 90 min</span><span>Konzultace · 30 min</span><span>Masáž · 60 min</span></div></div>
+<div class="k k2"><h3>Méně zapomenutých termínů</h3><p>Připomínka den předem e-mailem nebo SMS.</p><div class="ring"><b>82 %</b></div></div>
+<div class="k k3"><h3>Synchronizace kalendáře</h3><p>Rezervace se propíšou do kalendáře v telefonu a naopak.</p></div>
+<div class="k k4"><h3>Zrušení bez psaní zpráv</h3><p>Klient termín přesune sám odkazem z potvrzení.</p><div class="msg">Přesunuto na pátek 14:00. Děkujeme!</div></div>
+<div class="k k5"><h3>Více lidí, jeden přehled</h3><p>Každý z týmu má svůj rozvrh, vy vidíte všechny najednou.</p></div>
+</div></div></section>
+<section id="cenik" style="padding-top:0"><div class="w"><p class="eye">Ceník</p><h2>Jedna cena, bez překvapení.</h2>
+<div class="price"><div class="p"><h3>Sólo</h3><b class="n">290 Kč<span style="font-size:1rem;letter-spacing:0;font-weight:500"> / měsíc</span></b><p class="mut">Pro jednoho člověka.</p><ul><li>Neomezené rezervace</li><li>Připomínky e-mailem</li><li>Synchronizace kalendáře</li></ul><a class="b" href="#">Začít zdarma</a></div>
+<div class="p f"><h3>Studio</h3><b class="n">690 Kč<span style="font-size:1rem;letter-spacing:0;font-weight:500"> / měsíc</span></b><p class="mut">Až pět lidí v týmu.</p><ul><li>Vše ze Sóla</li><li>Připomínky přes SMS</li><li>Přehled celého týmu</li></ul><a class="b" style="background:#fff;color:var(--ink)" href="#">Začít zdarma</a></div></div>
+<div class="end" style="margin-top:16px"><h2 style="max-width:16ch">První rezervace ještě dnes.</h2><a class="b" href="#">Vyzkoušet 30 dní zdarma →</a></div>
+<footer><span>Volno je smyšlená firma. Ukázková stránka od Poradix Studio.</span><span>© 2026</span></footer></div></section>
+</body></html>
