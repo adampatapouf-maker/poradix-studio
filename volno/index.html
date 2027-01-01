@@ -1,0 +1,39 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Volno — online rezervace pro malá studia</title><meta name="description" content="Rezervační stránka pro kadeřnictví, fyzio a malá studia. Klienti se objednají sami, vy vidíte, kdo přijde. V beta provozu zdarma."><link rel="stylesheet" href="volno.css"></head><body data-page="home">
+<div class="hero"><span class="blob b1"></span><span class="blob b2"></span><div class="w">
+<nav><a class="brand" href="./"><i></i>Volno</a><div class="l"><a href="#funkce">Funkce</a><a class="b" href="#start">Založit zdarma</a></div></nav>
+<div class="hg" style="margin-top:56px"><div>
+<span class="pill"><b>Beta</b>Zdarma během zkušebního provozu</span>
+<h1>Plný kalendář bez telefonování.</h1>
+<p class="lead">Klienti si termín zarezervují sami, kdykoli. Vy otevřete přehled a víte, kdo přijde. Pro kadeřnictví, fyzio a malá studia.</p>
+<div class="cta"><a class="b" href="#start">Založit rezervační stránku →</a><a class="b o" href="#funkce">Co to umí</a></div>
+<p class="note">Bez platební karty a bez hesla. Nastavení zabere pár minut.</p></div>
+<div style="position:relative"><div class="app"><div class="bar">Tento týden <span>ukázka přehledu</span></div>
+<div class="cal"><div></div><div class="h">Po</div><div class="h">Út</div><div class="h">St</div><div class="h">Čt</div><div class="h">Pá</div>
+<div class="t">9:00</div><div class="ev e1">Jana K.<small>Střih</small></div><div class="c"></div><div class="ev e3">Petr N.<small>Fyzio</small></div><div class="c"></div><div class="ev e2">Eva M.<small>Barva</small></div>
+<div class="t">10:00</div><div class="c"></div><div class="ev e4">Tomáš B.<small>Konzultace</small></div><div class="ev e3">Petr N.<small>Fyzio</small></div><div class="ev e1">Lucie S.<small>Střih</small></div><div class="c"></div>
+<div class="t">11:00</div><div class="ev e2">Marie D.<small>Barva</small></div><div class="c"></div><div class="c"></div><div class="ev e3">Ondřej V.<small>Masáž</small></div><div class="ev e1">Klára P.<small>Střih</small></div>
+<div class="t">12:00</div><div class="ev e2">Marie D.<small>Barva</small></div><div class="ev e1">Adam R.<small>Střih</small></div><div class="ev e4">Iva H.<small>Konzultace</small></div><div class="c"></div><div class="c"></div>
+</div></div><div class="toast"><i>✓</i><div><b>Nová rezervace</b><br><span class="mut">Čtvrtek 10:00 · potvrzeno</span></div></div></div></div>
+<div class="stats"><div><b>3 kroky</b><span class="mut">název, služby, otevírací doba</span></div><div><b>24/7</b><span class="mut">rezervace i mimo otevírací dobu</span></div><div><b>0 Kč</b><span class="mut">během beta provozu</span></div></div>
+</div></div>
+<section id="funkce"><div class="w"><p class="eye">Funkce</p><h2>Vše, co malé studio potřebuje.<br><span class="mut">Nic navíc.</span></h2>
+<div class="bento">
+<div class="k k1"><h3>Rezervační stránka s vaším jménem</h3><p>Odkaz dáte na web, Instagram i do podpisu e-mailu. Klient si vybere službu a volný čas.</p><div class="chips"><span>Střih · 45 min</span><span class="on">Barva · 90 min</span><span>Konzultace · 30 min</span><span>Masáž · 60 min</span></div></div>
+<div class="k k2"><h3>Žádné dvojí rezervace</h3><p>Obsazený čas se hned přestane nabízet. Dva lidé se na stejný termín nezapíšou.</p></div>
+<div class="k k3"><h3>Přehled týdne</h3><p>Kdo přijde, na co a kdy. Na jedné stránce, i v telefonu.</p></div>
+<div class="k k4"><h3>Zrušení bez psaní zpráv</h3><p>Klient termín zruší sám odkazem ze své rezervace.</p><div class="msg">Rezervace zrušena. Termín je zase volný.</div></div>
+<div class="k k5"><h3>Rezervace po telefonu</h3><p>Když někdo zavolá, zapíšete ho do stejného kalendáře sami.</p></div>
+</div><p class="hint" style="margin-top:18px">Co zatím neumíme: potvrzení a připomínky e-mailem nebo SMS, více zaměstnanců a propojení s kalendářem v telefonu.</p></div></section>
+<section id="start" style="padding-top:0"><div class="page" style="padding-bottom:0"><p class="eye">Začít</p><h2>Založte si rezervační stránku.</h2>
+<form class="card" id="signup" novalidate>
+<div class="two"><div><label for="n">Název studia</label><input id="n" name="name" maxlength="80" autocomplete="organization" required></div>
+<div><label for="e">Váš e-mail</label><input id="e" name="email" type="email" maxlength="120" autocomplete="email" required></div></div>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Služby</label><div id="svc"></div><button type="button" class="lnk" id="addsvc">+ Přidat službu</button>
+<p class="hint">Název, délka v minutách, cena v Kč (nepovinná).</p>
+<label>Otevírací doba</label><div id="hrs"></div>
+<p class="err" id="err" role="alert"></p>
+<button class="b" id="go">Založit stránku →</button>
+<p class="hint">Založením souhlasíte s <a href="podminky.html" style="text-decoration:underline">podmínkami</a>. Dostanete dva odkazy: veřejný pro klienty a soukromý pro vás.</p>
+</form></div></section>
+<footer class="w"><span>Volno provozuje Poradix s.r.o. · <a href="podminky.html" style="text-decoration:underline">Podmínky a soukromí</a></span><span>Beta</span></footer><script src="volno.js"></script></body></html>
